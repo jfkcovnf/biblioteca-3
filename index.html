@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Biblioteca Escolar</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+</head>
+
+<body>
+
+    <!-- =========================================
+         TELA DE LOGIN
+    ========================================== -->
+
+    <div id="telaLogin" class="login-screen">
+
+        <div class="login-card">
+
+            <div class="login-logo">
+                📚
+            </div>
+
+            <h1>Biblioteca Escolar</h1>
+
+            <p class="login-subtitle">
+                Sistema de Gestão Escolar
+            </p>
+
+
+            <form id="formLogin">
+
+                <div class="login-group">
+
+                    <label for="usuarioLogin">
+                        Usuário
+                    </label>
+
+                    <input
+                        type="text"
+                        id="usuarioLogin"
+                        placeholder="Digite seu usuário"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="login-group">
+
+                    <label for="senhaLogin">
+                        Senha
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="senhaLogin"
+                            placeholder="Digite sua senha"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="mostrarSenha"
+                            class="password-button"
+                        >
+                            👁️
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="login-button"
+                >
+                    Entrar
+                </button>
+
+
+                <div
+                    id="erroLogin"
+                    class="login-error"
+                ></div>
+
+            </form>
+
+
+            <div class="login-info">
+                <strong>Acesso padrão</strong>
+                <br>
+                Usuário: <b>admin</b>
+                <br>
+                Senha: <b>123456</b>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         SISTEMA DA BIBLIOTECA
+    ========================================== -->
+
+    <div id="sistemaBiblioteca" class="sistema-oculto">
+
+        <!-- =========================================
+             SIDEBAR
+        ========================================== -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+
+                <div class="logo-icon">
+                    📚
+                </div>
+
+                <div>
+
+                    <h1>Biblioteca</h1>
+
+                    <span>
+                        Gestão Escolar
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <nav class="menu">
+
+                <button
+                    class="menu-btn active"
+                    data-section="dashboard"
+                >
+                    <span>📊</span>
+                    Dashboard
+                </button>
+
+
+                <button
+                    class="menu-btn"
+                    data-section="alunos"
+                >
+                    <span>👨‍🎓</span>
+                    Alunos
+                </button>
+
+
+                <button
+                    class="menu-btn"
+                    data-section="livros"
+                >
+                    <span>📚</span>
+                    Livros
+                </button>
+
+
+                <button
+                    class="menu-btn"
+                    data-section="emprestimos"
+                >
+                    <span>🔄</span>
+                    Empréstimos
+                </button>
+
+            </nav>
+
+
+            <div class="sidebar-footer">
+
+                Sistema de Biblioteca
+
+                <br>
+
+                <small>
+                    Versão 1.0
+                </small>
+
+                <button
+                    id="btnSair"
+                    class="btn-sair"
+                >
+                    🚪 Sair
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =========================================
+             CONTEÚDO PRINCIPAL
+        ========================================== -->
+
+        <main class="main">
+
+            <!-- HEADER -->
+
+            <header class="topbar">
+
+                <div>
+
+                    <h2 id="tituloPagina">
+                        Dashboard
+                    </h2>
+
+                    <p id="dataAtual"></p>
+
+                </div>
+
+
+                <button
+                    class="btn btn-primary"
+                    id="btnNovoEmprestimo"
+                >
+                    + Novo empréstimo
+                </button>
+
+            </header>
+
+
+            <!-- =====================================
+                 DASHBOARD
+            ====================================== -->
+
+            <section
+                id="dashboard"
+                class="section active"
+            >
+
+                <div class="cards">
+
+                    <div class="card card-blue">
+
+                        <div class="card-icon">
+                            📚
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Total de livros
+                            </span>
+
+                            <strong id="totalLivros">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="card card-green">
+
+                        <div class="card-icon">
+                            👨‍🎓
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Total de alunos
+                            </span>
+
+                            <strong id="totalAlunos">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="card card-orange">
+
+                        <div class="card-icon">
+                            🔄
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Empréstimos ativos
+                            </span>
+
+                            <strong id="emprestimosAtivos">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="card card-red">
+
+                        <div class="card-icon">
+                            ⚠️
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Em atraso
+                            </span>
+
+                            <strong id="emprestimosAtrasados">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h3>
+                                Últimos empréstimos
+                            </h3>
+
+                            <p>
+                                Movimentações recentes da biblioteca
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Aluno</th>
+                                    <th>Livro</th>
+                                    <th>Empréstimo</th>
+                                    <th>Status</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="ultimosEmprestimos">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 ALUNOS
+            ====================================== -->
+
+            <section
+                id="alunos"
+                class="section"
+            >
+
+                <div class="page-header">
+
+                    <div>
+
+                        <h2>
+                            Alunos
+                        </h2>
+
+                        <p>
+                            Cadastre e gerencie os alunos.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>
+                                Novo aluno
+                            </h3>
+                        </div>
+
+                    </div>
+
+
+                    <form id="formAluno">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="nomeAluno">
+                                    Nome completo *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="nomeAluno"
+                                    placeholder="Digite o nome"
+                                    maxlength="100"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="cgmAluno">
+                                    CGM *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="cgmAluno"
+                                    placeholder="Digite o CGM"
+                                    maxlength="30"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="emailAluno">
+                                    E-mail *
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="emailAluno"
+                                    placeholder="aluno@email.com"
+                                    maxlength="150"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="telefoneAluno">
+                                    Telefone *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="telefoneAluno"
+                                    placeholder="(00) 00000-0000"
+                                    maxlength="20"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button
+                                type="reset"
+                                class="btn btn-secondary"
+                            >
+                                Limpar
+                            </button>
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary"
+                            >
+                                Cadastrar aluno
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h3>
+                                Alunos cadastrados
+                            </h3>
+
+                            <p id="contadorAlunos">
+                                0 alunos
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nome</th>
+                                    <th>CGM</th>
+                                    <th>E-mail</th>
+                                    <th>Telefone</th>
+                                    <th>Ações</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="tabelaAlunos">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 LIVROS
+            ====================================== -->
+
+            <section
+                id="livros"
+                class="section"
+            >
+
+                <div class="page-header">
+
+                    <div>
+
+                        <h2>
+                            Livros
+                        </h2>
+
+                        <p>
+                            Cadastre e gerencie o acervo.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h3>
+                                Novo livro
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <form id="formLivro">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="tituloLivro">
+                                    Título *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="tituloLivro"
+                                    placeholder="Título do livro"
+                                    maxlength="200"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="autorLivro">
+                                    Autor *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="autorLivro"
+                                    placeholder="Nome do autor"
+                                    maxlength="150"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="isbnLivro">
+                                    ISBN
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="isbnLivro"
+                                    placeholder="ISBN-10 ou ISBN-13"
+                                    maxlength="20"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="anoLivro">
+                                    Ano de publicação
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="anoLivro"
+                                    placeholder="Ex.: 2024"
+                                    min="1000"
+                                    max="2100"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button
+                                type="reset"
+                                class="btn btn-secondary"
+                            >
+                                Limpar
+                            </button>
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary"
+                            >
+                                Cadastrar livro
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h3>
+                                Livros cadastrados
+                            </h3>
+
+                            <p id="contadorLivros">
+                                0 livros
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Título</th>
+                                    <th>Autor</th>
+                                    <th>ISBN</th>
+                                    <th>Ano</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="tabelaLivros">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 EMPRÉSTIMOS
+            ====================================== -->
+
+            <section
+                id="emprestimos"
+                class="section"
+            >
+
+                <div class="page-header">
+
+                    <div>
+
+                        <h2>
+                            Empréstimos
+                        </h2>
+
+                        <p>
+                            Controle os empréstimos e devoluções.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        class="btn btn-primary"
+                        id="btnNovoEmprestimo2"
+                    >
+                        + Novo empréstimo
+                    </button>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="search-box">
+
+                        <span>
+                            🔎
+                        </span>
+
+                        <input
+                            type="search"
+                            id="pesquisaEmprestimo"
+                            placeholder="Pesquisar por aluno, CGM, livro ou ID..."
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Aluno</th>
+                                    <th>CGM</th>
+                                    <th>E-mail</th>
+                                    <th>Telefone</th>
+                                    <th>Livro</th>
+                                    <th>Empréstimo</th>
+                                    <th>Devolução</th>
+                                    <th>Status</th>
+                                    <th>Ação</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="tabelaEmprestimos">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- =========================================
+             MODAL
+        ========================================== -->
+
+        <div
+            class="modal"
+            id="modalEmprestimo"
+        >
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <div>
+
+                        <h3>
+                            Novo empréstimo
+                        </h3>
+
+                        <p>
+                            Registre a retirada de um livro.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        class="modal-close"
+                        id="btnFecharModal"
+                        type="button"
+                    >
+                        ×
+                    </button>
+
+                </div>
+
+
+                <form id="formEmprestimo">
+
+                    <div class="form-group">
+
+                        <label for="selectAluno">
+                            Aluno *
+                        </label>
+
+                        <select
+                            id="selectAluno"
+                            required
+                        >
+
+                            <option value="">
+                                Selecione o aluno
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="selectLivro">
+                            Livro *
+                        </label>
+
+                        <select
+                            id="selectLivro"
+                            required
+                        >
+
+                            <option value="">
+                                Selecione o livro
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="dataEmprestimo">
+                                Data do empréstimo *
+                            </label>
+
+                            <input
+                                type="date"
+                                id="dataEmprestimo"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="dataDevolucao">
+                                Data de devolução *
+                            </label>
+
+                            <input
+                                type="date"
+                                id="dataDevolucao"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="modal-actions">
+
+                        <button
+                            type="button"
+                            class="btn btn-secondary"
+                            id="btnCancelarModal"
+                        >
+                            Cancelar
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                        >
+                            Registrar empréstimo
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- NOTIFICAÇÃO -->
+
+        <div
+            id="notification"
+            class="notification"
+        ></div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
